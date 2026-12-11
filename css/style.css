@@ -476,3 +476,11 @@ body {
   pointer-events: none !important;
 }
 .choice .btn { pointer-events: auto; width: min(100%, 19em); animation: pop-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+
+/* ---------- sending the wish ---------- */
+.send-row { display: flex; flex-wrap: wrap; gap: 0.55em; justify-content: center; align-items: center; }
+.send-row .btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.send-row .btn:not(.ghost) { flex-basis: 100%; }
+.wish-box .later { opacity: 0.8; }
+.wish-box textarea.nudge { animation: nudge-x 0.35s; }
+@keyframes nudge-x { 25% { translate: -0.4em 0; } 75% { translate: 0.4em 0; } }

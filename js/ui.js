@@ -264,6 +264,84 @@ export function wishInput(o) {
   });
 }
 
+// ---------- send the wish to him for real ----------
+// o: { T (strings), wish, telegram, whatsapp, onChange(text), onSent() }
+// Uses her own messenger: nothing is sent anywhere by the page itself.
+export function sendWish(o) {
+  return new Promise((resolve) => {
+    const T = o.T;
+    const v = el('div', 'veil');
+    v.innerHTML = `
+      <h2>${esc(T.title)}</h2>
+      <p class="lead">${esc(T.lead)}</p>
+      <div class="wish-box">
+        <textarea maxlength="300" placeholder="${esc(T.placeholder)}"></textarea>
+        <div class="send-row"></div>
+        <button class="btn ghost small later">${esc(T.later)}</button>
+      </div>`;
+    const ta = v.querySelector('textarea');
+    const row = v.querySelector('.send-row');
+    ta.value = o.wish || '';
+    const text = () => ta.value.trim();
+    const message = () => T.message.replace('{wish}', text());
+    const enc = () => encodeURIComponent(message());
+    const here = location.origin + location.pathname;
+    const guard = (e) => {
+      if (text()) { if (o.onChange) o.onChange(text()); return true; }
+      if (e) e.preventDefault();
+      ta.focus();
+      ta.classList.remove('nudge'); void ta.offsetWidth; ta.classList.add('nudge');
+      return false;
+    };
+    const sent = () => { audio.sfx('star'); if (o.onSent) o.onSent(); };
+    const link = (label, href, primary) => {
+      const a = el('a', primary ? 'btn' : 'btn ghost small');
+      a.textContent = label;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.addEventListener('click', (e) => { if (!guard(e)) return; a.href = href(); sent(); });
+      row.append(a);
+    };
+    const tg = (o.telegram || '').replace(/^@/, '');
+    const wa = (o.whatsapp || '').replace(/\D/g, '');
+    const direct = !!(tg || wa);
+    if (tg) link(T.telegram, () => `https://t.me/${tg}?text=${enc()}`, true);
+    if (wa) link(T.whatsapp, () => `https://wa.me/${wa}?text=${enc()}`, !tg);
+    if (navigator.share) {
+      const b = el('button', direct ? 'btn ghost small' : 'btn');
+      b.textContent = T.share;
+      b.addEventListener('click', async () => {
+        if (!guard()) return;
+        try { await navigator.share({ text: message() }); sent(); } catch (_) {}
+      });
+      row.append(b);
+    }
+    if (!tg) link(T.telegram, () => `https://t.me/share/url?url=${encodeURIComponent(here)}&text=${enc()}`, !direct && !navigator.share);
+    if (!wa) link(T.whatsapp, () => `https://wa.me/?text=${enc()}`, false);
+    const copy = el('button', 'btn ghost small');
+    copy.textContent = T.copy;
+    copy.addEventListener('click', async () => {
+      if (!guard()) return;
+      try {
+        await navigator.clipboard.writeText(message());
+      } catch (_) {
+        const t = el('textarea'); t.value = message(); document.body.append(t); t.select();
+        try { document.execCommand('copy'); } catch (__) {}
+        t.remove();
+      }
+      copy.textContent = T.copied;
+      sent();
+    });
+    row.append(copy);
+    v.querySelector('.later').addEventListener('click', () => {
+      audio.sfx('tap');
+      if (text() && o.onChange) o.onChange(text());
+      fadeOut(v, 300).then(resolve);
+    });
+    root().append(v);
+  });
+}
+
 // ---------- купоны ----------
 export function coupons(list, o, usedSet, onToggle) {
   return new Promise((resolve) => {

@@ -2,4 +2,6 @@ node_modules/
 *.log
 .DS_Store
 tools/voices/
-voice/.tmp.wav
+voice/.tmp/
+tools/.venv/
+tools/kokoro/

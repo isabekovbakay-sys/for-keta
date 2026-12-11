@@ -16,9 +16,10 @@ export const SPEAKERS = {
 export const SCRIPT = {
   // ---------- prologue ----------
   intro_a: [
-    ['narrator', 'High in the mountains, where the snow squeaks under your paws and the stars hang low, there lived a little bear named {name}.'],
+    ['narrator', 'High above the lights of Tbilisi, where the mountains begin and the stars hang low, there lived a little bear named {name}.'],
     ['narrator', 'Every year, on the last night of December, the Great Tree on the hill lit up. Its light could be seen across a hundred mountains, and the New Year followed it home.'],
-    ['narrator', 'This year, {name} was waiting for more than the holiday. She was waiting for someone who had promised to be back before the clock struck twelve.'],
+    ['narrator', 'This year, {name} was waiting for more than the holiday. Far to the east, beyond more mountains than anyone could count, there was someone who loved her.'],
+    ['narrator', 'And he had promised that no distance would keep him away on New Year\'s night.'],
   ],
   intro_b: [
     ['narrator', 'But just before midnight, the Blizzard came down from the pass. She tore every light off the tree, scattered them through the forest, and blew out the great star.'],
@@ -26,8 +27,8 @@ export const SCRIPT = {
   ],
   intro_c: [
     ['sparkle', '{name}! {name}, is that you? Phew, I barely made it!'],
-    ['sparkle', 'I am Sparkle. I am a spark from his lantern. He is walking to you across the pass, but the Blizzard has buried every trail.'],
-    ['sparkle', 'He told me: fly to {name}. If anyone can light the tree again, it is her. Shall we go? I know where the lights fell.'],
+    ['sparkle', 'I am Sparkle. I am a spark from his lantern. He lit me far away, beyond the mountains, and said: fly to {name}.'],
+    ['sparkle', 'He is on his way to you. But without the light of the tree, he will never find the road. Shall we bring it back? I know where the lights fell.'],
   ],
 
   // ---------- chapter 1: the meadow ----------
@@ -60,7 +61,7 @@ export const SCRIPT = {
   ],
   ice_win: [
     ['snowman', 'Bravo! Ten out of ten for style.'],
-    ['snowman', 'And if you meet the one who is crossing the pass, tell him I pointed the way with my twig arm.'],
+    ['snowman', 'And if you meet the one who is crossing the mountains, tell him I pointed the way with my twig arm.'],
     ['sparkle', 'He is getting closer, {name}. I can feel it. My glow is getting warmer.'],
   ],
 
@@ -78,7 +79,7 @@ export const SCRIPT = {
   sled_friend: [
     ['blizzard', 'Me? You mean it?'],
     ['blizzard', 'Then I will clear the road for you. And for him, too.'],
-    ['narrator', 'And for the first time in a hundred winters, the Blizzard blew softly, softly. Up on the pass, the trails opened.'],
+    ['narrator', 'And for the first time in a hundred winters, the Blizzard blew softly, softly. And far away, the mountain roads opened.'],
   ],
 
   // ---------- finale: the tree ----------
@@ -90,29 +91,34 @@ export const SCRIPT = {
     ['sparkle', 'Beautiful... But the great star on top is still dark.'],
     ['sparkle', 'Do you want to know a secret? Before he set out, he told me something.'],
     ['sparkle', 'He said: the brightest star is not on the tree. The brightest star is waiting for me at home.'],
-    ['sparkle', 'It is you, {name}. You are his light.'],
+    ['sparkle', 'It is you... {name}. You are his light.'],
   ],
   tree_lit: [
-    ['narrator', 'The light of the Great Tree spilled over the mountains. It could be seen across a hundred peaks.'],
-    ['narrator', 'And up on the pass, someone lifted his head, and smiled.'],
+    ['narrator', 'The light of the Great Tree spilled over the mountains. It could be seen across a hundred peaks, and farther still.'],
+    ['sparkle', 'He will see it! But the road is long, {name}, and he needs one more thing to guide him.'],
+    ['sparkle', 'Make a New Year wish, and tell it to my lantern. I will carry it across the mountains, straight to him. A wish shows the way better than any map.'],
+  ],
+  tree_fly: [
+    ['narrator', 'The wish flew east, over a hundred peaks. And far away, someone caught it in his paws, read it, and smiled.'],
+    ['narrator', 'And then he began to run.'],
   ],
   tree_home: [
     ['sparkle', 'It is him! He is here! He found the way!'],
-    ['narrator', 'He did not say a word. He just held her close, the way you do when you have walked a very long way home.'],
-    ['sparkle', 'It is almost midnight! Quick, {name}. When the clock strikes, you must make a wish.'],
-  ],
-  tree_wish: [
-    ['sparkle', 'Your wish flew up to the stars. It will come true. I am a spark, I know these things.'],
-    ['sparkle', 'And now, the clock! Tap it, and strike twelve times.'],
+    ['narrator', 'He did not say a word. He just held her close, the way you do when you have crossed every mountain in the world to get home.'],
+    ['sparkle', 'It is almost midnight! The clock, {name}! Tap it, and strike twelve times.'],
   ],
   tree_happy: [
     ['sparkle', 'Happy New Year, {name}!'],
   ],
   tree_letter: [
-    ['narrator', 'And then he reached into his coat, and handed her a letter.'],
+    ['narrator', 'And then he reached into his coat, and handed her a letter. He had carried it the whole way.'],
   ],
   tree_gifts: [
     ['narrator', 'And under the tree, there were gifts. The kind you cannot wrap.'],
+  ],
+  tree_real: [
+    ['narrator', 'In fairy tales, mountains are crossed in a single night. In real life, it takes a little longer.'],
+    ['narrator', 'But he is on his way, {name}. He always is. And your wish is still glowing in the lantern, waiting to fly to him for real.'],
   ],
 };
 

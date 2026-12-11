@@ -24,15 +24,19 @@ window.CONFIG = {
   // The main letter in the finale. An empty line starts a new paragraph.
   letter: `Keta,
 
-this year was special to me, because you were in it.
+there are a lot of mountains between us tonight. I counted. They do not matter.
 
-Thank you for every single day. For your laugh, for your warmth, and for the way an ordinary evening turns into a celebration when you are near.
+This year was special to me because you were in it, even from far away. Thank you for every call, every message, every sleepy good night and every good morning that reached me from Tbilisi.
 
-In the new year I want more of your smiles, more of our walks, more silly jokes and more plans made together. I want to be by your side when things are joyful, and when they are hard.
+Distance has taught me one thing: home is not a place. Home is you.
 
-May everything you just wished for come true. I will do my best to help.
+In the new year I want fewer screens between us and more days side by side. More of your laugh in the same room. More plans that begin with the word together.
 
-Happy New Year, my love. I love you.`,
+I read your wish. I will do everything I can to make it come true.
+
+Happy New Year, my love. I am closer than I look.
+
+I love you.`,
 
   // Signature under the letter
   sign: "Yours, Bakai ♥",
@@ -41,20 +45,28 @@ Happy New Year, my love. I love you.`,
   // Tip: record them in your own voice and put the files in voice/own/letter.mp3 and voice/own/midnight.mp3
   letterVoice: true,
 
-  // Secret letter: appears only after the real midnight of January 1st
+  // Secret letter: appears only after the real midnight of January 1st (on her phone, Tbilisi time)
   midnightLetter: `So here it is.
 
-The first secret of the new year: I love you even more than I did last year.
+My New Year arrives two hours before yours. So for two hours I have been standing in the new year, waiting for you to walk in.
 
-If I am next to you right now, hug me. If I am not, call me this very minute.
+It is nice here. But it only became a real new year just now, when it reached you too.
 
-Happy New Year!`,
+Call me this very minute. I am awake.
+
+Happy New Year, Keta!`,
+
+  // Her wish is sent to you through her own messenger. Fill in at least one so the button opens
+  // your chat directly; if both are empty she picks the chat herself.
+  telegram: "",   // your Telegram username without @
+  whatsapp: "",   // your WhatsApp number with country code, digits only
 
   // Gift coupons at the end (press and hold marks one as used)
   coupons: [
-    { emoji: "🍝", title: "Dinner anywhere you want", note: "You choose, I pay" },
-    { emoji: "🎬", title: "Movie night under a blanket", note: "Your pick. Yes, even a romcom" },
-    { emoji: "💆", title: "A massage with no time limit", note: "Valid all year" },
+    { emoji: "🍝", title: "A dinner date over video", note: "Same dish, two cities. I cook, you laugh at the result" },
+    { emoji: "🎬", title: "Movie night, synced to the second", note: "Your pick. Yes, even a romcom" },
+    { emoji: "✉️", title: "A real paper letter", note: "Handwritten, sent by post to Tbilisi" },
+    { emoji: "✈️", title: "The first day when we meet", note: "You plan every minute. I just say yes" },
     { emoji: "⭐", title: "One wish, any wish", note: "Within reason… actually no, any" },
   ],
 };

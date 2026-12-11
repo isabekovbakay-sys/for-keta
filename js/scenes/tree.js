@@ -142,6 +142,11 @@ export default function create(game, done, opts = {}) {
       await showCoupons();
       panel.style.display = '';
     });
+    mk(T.end.wish, async () => {
+      panel.style.display = 'none';
+      await showSend();
+      panel.style.display = '';
+    });
     mk(T.end.replay, () => { done('replay'); });
     if (!fwHintShown) {
       fwHintShown = true;
@@ -188,7 +193,7 @@ export default function create(game, done, opts = {}) {
   }
 
   async function flow() {
-    game.preload('tree_pre', 'tree_secret', 'tree_lit', 'tree_home');
+    game.preload('tree_pre', 'tree_secret', 'tree_lit');
     await ui.say(S.tree_pre);
     phase = 'place';
     ui.hint(T.hintPlace);
@@ -222,25 +227,25 @@ export default function create(game, done, opts = {}) {
     await pause(2200);
     bearArms = 'down';
     bearMood = 'happy';
-    game.preload('tree_wish', 'tree_happy', 'tree_letter', 'tree_gifts');
+    game.preload('tree_fly', 'tree_home', 'tree_happy', 'tree_letter');
     await ui.say(S.tree_lit);
 
-    // he comes home by the light
-    await walkIn();
-    await pause(900);
-    await ui.say(S.tree_home);
-    bearMood = 'happy';
-
+    // her wish, carried east in the lantern
     const wish = await ui.wishInput({ ...T.wish, value: state.wish || '' });
     if (wish) { state.wish = wish; game.save(); }
     audio.sfx('whoosh');
     lantern = { k: 0 };
     await waitInput();           // the wish lantern has flown away
     lantern = null;
-    wishStar = 0.001;
     audio.sfx('star');
+    await pause(700);
+    await ui.say(S.tree_fly);
+
+    // he comes home by the light
+    await walkIn();
     await pause(900);
-    await ui.say(S.tree_wish);
+    await ui.say(S.tree_home);
+    bearMood = 'happy';
 
     phase = 'clock';
     ui.hint(T.hintClock);
@@ -255,6 +260,7 @@ export default function create(game, done, opts = {}) {
     autoFw = 1.6;
     const title = ui.bigTitle(`${T.happy}<small>${ui.esc(T.happySub)}</small>`);
     if (cfg.letterVoice !== false) audio.preloadVoice(['letter']);
+    game.preload('tree_gifts', 'tree_real');
     await pause(900);
     const cheer = S.tree_happy[0];
     audio.playVoice(cheer.id, cheer.text);
@@ -269,8 +275,21 @@ export default function create(game, done, opts = {}) {
       await ui.say(S.tree_gifts);
       await showCoupons();
     }
+    await ui.say(S.tree_real);
+    await showSend();
     volley(5);
     showEnd();
+  }
+
+  function showSend() {
+    return ui.sendWish({
+      T: T.send,
+      wish: state.wish || '',
+      telegram: cfg.telegram,
+      whatsapp: cfg.whatsapp,
+      onChange: (t) => { state.wish = t; game.save(); },
+      onSent: () => { state.wishSent = true; game.save(); },
+    });
   }
 
   function strike() {
@@ -327,7 +346,7 @@ export default function create(game, done, opts = {}) {
     ctx.restore();
   }
 
-  function drawLantern(ctx, x, y, s) {
+  function drawWishLantern(ctx, x, y, s) {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(Math.sin(game.t * 2) * 0.08);
@@ -361,7 +380,6 @@ export default function create(game, done, opts = {}) {
         gifts = 1;
         strikes = 12;
         clockAlpha = 0.1;
-        wishStar = 1;
         he.on = 1;
         he.x = G().hx;
         together = 1;
@@ -504,7 +522,7 @@ export default function create(game, done, opts = {}) {
       if (he.on > 0) {
         const hx = he.x - (he.walk ? 0 : together * 4);
         art.drawBear(ctx, hx, g.hy, 1.06, { t: game.t + 1.3, dir: -1, walk: he.walk, mood: 'happy', arms: phase === 'happy' ? 'up' : 'down', colors: HIM });
-        if (phase !== 'happy') drawLantern(ctx, hx - 23, g.hy - 23 + (he.walk ? Math.sin(game.t * 11) * 1.5 : 0), 0.72, { t: game.t, lit: 0.55 });
+        if (phase !== 'happy') drawLantern(ctx, hx - 23, g.hy - 31 + (he.walk ? Math.sin(game.t * 11) * 1.5 : 0), 1, { t: game.t, lit: 1 });
       }
       const sk = he.on ? clamp(together, 0, 1) : 0;
       art.drawSpark(ctx, lerp(g.sx, (g.bx + g.hx) / 2 + 2, sk), lerp(g.sy, g.by - 108, sk), 11, game.t);
@@ -532,9 +550,9 @@ export default function create(game, done, opts = {}) {
       }
       if (lantern) {
         const k = ease.inOut(lantern.k);
-        const x = lerp(g.bx + 30, g.wx, k) + Math.sin(k * 7) * 14 * (1 - k);
-        const y = lerp(g.by - 70, g.wy, k);
-        drawLantern(ctx, x, y, lerp(1.25, 0.22, k));
+        const x = lerp(g.bx + 30, W + 40, k * k) + Math.sin(k * 7) * 14 * (1 - k);
+        const y = lerp(g.by - 70, g.h * 0.16, ease.out(k));
+        drawWishLantern(ctx, x, y, lerp(1.25, 0.5, k));
       }
       parts.draw(ctx);
       snow.draw(ctx, w, h);
