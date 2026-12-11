@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>chars.js — просмотр героев</title>
+<style>
+  html, body { margin: 0; background: #070b22; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+// Просмотр героев из js/chars.js: крупно и мелко, в каждом настроении и направлении, на ночном фоне и на снегу.
+// ?t=1.3 — замереть на заданном времени (для снимков); без параметра — анимация.
+import * as art from '../js/art.js';
+import * as ch from '../js/chars.js';
+
+const CW = 1180, CH = 1640;
+const cv = document.getElementById('c');
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+cv.width = CW * dpr; cv.height = CH * dpr;
+cv.style.width = CW + 'px'; cv.style.height = CH + 'px';
+const ctx = cv.getContext('2d');
+const params = new URLSearchParams(location.search);
+const fixed = params.has('t') ? +params.get('t') : null;
+
+function text(s, x, y, size = 13) {
+  ctx.font = `600 ${size}px system-ui, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(255,255,255,.75)';
+  ctx.fillText(s, x, y);
+}
+
+// Полоса: ночное небо, внизу снег. base — линия, где стоят герои.
+function band(y0, hgt, snowH, seed) {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, y0, CW, hgt); ctx.clip();
+  ctx.translate(0, y0);
+  art.drawSky(ctx, CW, hgt, 0, { moon: false, aurora: false });
+  art.drawMountains(ctx, CW, hgt, hgt - snowH + 10, 70, seed, '#27347a', true);
+  art.drawHill(ctx, CW, hgt, hgt - snowH - 14, 8, seed + 1, art.PAL.snowShade);
+  art.drawHill(ctx, CW, hgt, hgt - snowH, 5, seed + 2, art.PAL.snow);
+  ctx.restore();
+}
+
+function draw(t) {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#070b22';
+  ctx.fillRect(0, 0, CW, CH);
+  const SM = [0.6, 0.8, 1, 1.2];
+
+  // ---- Зайка ----
+  let y0 = 0, hgt = 300, base = y0 + hgt - 46;
+  band(y0, hgt, 80, 3);
+  text('drawBunny: shy →, shy ←, happy (t), happy (в прыжке), рядом Мишка для сравнения', CW / 2, y0 + 18);
+  ch.drawBunny(ctx, 90, base, 3.4, { t, dir: 1, mood: 'shy' });
+  ch.drawBunny(ctx, 250, base, 3.4, { t, dir: -1, mood: 'shy' });
+  ch.drawBunny(ctx, 410, base, 3.4, { t, dir: 1, mood: 'happy' });
+  ch.drawBunny(ctx, 560, base, 3.4, { t: 0.12, dir: -1, mood: 'happy' });
+  SM.forEach((s, i) => {
+    ch.drawBunny(ctx, 680 + i * 62, base, s, { t, dir: 1, mood: 'shy' });
+    ch.drawBunny(ctx, 680 + i * 62, base - 110, s, { t, dir: -1, mood: 'shy' });
+    ch.drawBunny(ctx, 940 + i * 62, base, s, { t: 0.12, dir: -1, mood: 'happy' });
+    ch.drawBunny(ctx, 940 + i * 62, base - 110, s, { t: 1.2, dir: 1, mood: 'happy' });
+    text('s=' + s, 680 + i * 62, base + 34, 11);
+  });
+  try { art.drawBear(ctx, 1140, base, 1, { t }); } catch (e) { text('bear: ' + e.message, 1000, y0 + 40, 10); }
+
+  // ---- Сова ----
+  y0 = 300; hgt = 300; base = y0 + hgt - 46;
+  band(y0, hgt, 80, 13);
+  text('drawOwl: dir 1, dir -1, моргание (закрыты), полузакрыты', CW / 2, y0 + 18);
+  ch.drawOwl(ctx, 100, base, 3.4, { t, dir: 1 });
+  ch.drawOwl(ctx, 280, base, 3.4, { t, dir: -1 });
+  ch.drawOwl(ctx, 460, base, 3.4, { t: 3.7, dir: 1 });
+  ch.drawOwl(ctx, 640, base, 3.4, { t: 3.4, dir: 1 });
+  SM.forEach((s, i) => {
+    ch.drawOwl(ctx, 780 + i * 70, base, s, { t, dir: 1 });
+    ch.drawOwl(ctx, 780 + i * 70, base - 120, s, { t, dir: -1 });
+    text('s=' + s, 780 + i * 70, base + 34, 11);
+  });
+  try { art.drawBear(ctx, 1110, base, 1, { t }); } catch (e) {}
+
+  // ---- Снеговик ----
+  y0 = 600; hgt = 330; base = y0 + hgt - 46;
+  band(y0, hgt, 80, 23);
+  text('drawSnowman: dir 1, dir -1, wave = 1 (два кадра)', CW / 2, y0 + 18);
+  ch.drawSnowman(ctx, 100, base, 3.2, { t, dir: 1 });
+  ch.drawSnowman(ctx, 290, base, 3.2, { t, dir: -1 });
+  ch.drawSnowman(ctx, 480, base, 3.2, { t: 0.16, dir: 1, wave: 1 });
+  ch.drawSnowman(ctx, 680, base, 3.2, { t: 0.47, dir: -1, wave: 1 });
+  SM.forEach((s, i) => {
+    ch.drawSnowman(ctx, 830 + i * 80, base, s, { t, dir: 1 });
+    ch.drawSnowman(ctx, 830 + i * 80, base - 130, s, { t: 0.16, dir: -1, wave: 1 });
+    text('s=' + s, 830 + i * 80, base + 34, 11);
+  });
+
+  // ---- Вьюга ----
+  y0 = 930; hgt = 470;
+  band(y0, hgt, 60, 33);
+  text('drawBlizzard: grumpy →, grumpy ←, happy →, happy ←', CW / 2, y0 + 18);
+  ch.drawBlizzard(ctx, 190, y0 + 130, 2.7, { t, dir: 1, mood: 'grumpy' });
+  ch.drawBlizzard(ctx, 520, y0 + 130, 2.7, { t, dir: -1, mood: 'grumpy' });
+  ch.drawBlizzard(ctx, 190, y0 + 330, 2.7, { t, dir: 1, mood: 'happy' });
+  ch.drawBlizzard(ctx, 520, y0 + 330, 2.7, { t, dir: -1, mood: 'happy' });
+  SM.forEach((s, i) => {
+    const xx = 760 + i * 118;
+    ch.drawBlizzard(ctx, xx, y0 + 80, s, { t, dir: 1, mood: 'grumpy' });
+    ch.drawBlizzard(ctx, xx, y0 + 180, s, { t, dir: -1, mood: 'grumpy' });
+    ch.drawBlizzard(ctx, xx, y0 + 290, s, { t, dir: 1, mood: 'happy' });
+    ch.drawBlizzard(ctx, xx, y0 + 390, s, { t, dir: -1, mood: 'happy' });
+    text('s=' + s, xx, y0 + 452, 11);
+  });
+  // рамка 110×70 для проверки размеров
+  ctx.strokeStyle = 'rgba(255,255,255,.25)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(190 - 55 * 2.7, y0 + 130 - 35 * 2.7, 110 * 2.7, 70 * 2.7);
+
+  // ---- Фонарик ----
+  y0 = 1400; hgt = 240; base = y0 + hgt - 46;
+  band(y0, hgt, 80, 43);
+  text('drawLantern: lit 1, 0.5, 0 — крупно и мелко; линейки высоты: зайка 44, сова 46, снеговик 64', CW / 2, y0 + 18);
+  [1, 0.5, 0].forEach((lit, i) => {
+    ch.drawLantern(ctx, 100 + i * 150, y0 + 60, 4, { t, lit });
+    ch.drawLantern(ctx, 560 + i * 60, base - 90, 1, { t, lit });
+    ch.drawLantern(ctx, 560 + i * 60, base - 30, 1.5, { t, lit });
+  });
+  // линейки высоты при s = 2
+  const ruler = (x, hh, label) => {
+    ctx.strokeStyle = '#ff7b7b'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x, base - hh * 2); ctx.moveTo(x - 6, base - hh * 2); ctx.lineTo(x + 40, base - hh * 2); ctx.stroke();
+    text(label, x + 14, base + 30, 11);
+  };
+  ruler(800, 44, '44'); ch.drawBunny(ctx, 830, base, 2, { t: 1.2, mood: 'happy' });
+  ruler(900, 46, '46'); ch.drawOwl(ctx, 945, base, 2, { t });
+  ruler(1010, 64, '64'); ch.drawSnowman(ctx, 1060, base, 2, { t });
+}
+
+if (fixed !== null) {
+  draw(fixed);
+} else {
+  const loop = (now) => { draw(now / 1000); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+window.__ready = true;
+</script>
+</body>
+</html>
