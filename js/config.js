@@ -56,9 +56,11 @@ Call me this very minute. I am awake.
 
 Happy New Year, Keta!`,
 
-  // Automatic delivery of her wish to your Telegram: the address of your relay (see README,
-  // "Автоматическая доставка желания"). Empty = no automatic delivery, only the buttons below.
-  wishInbox: "",
+  // Automatic delivery of her wish to your Telegram. The wish is encrypted on her phone with
+  // wishKey, dropped into the mailbox wishInbox, and a courier on GitHub forwards it to your bot
+  // (see README, "Как до тебя доходит её желание"). Do not change these two lines by hand.
+  wishInbox: "https://ntfy.sh/keta-wish-6ea1d54fc6644126e5248bd569f72bdd",
+  wishKey: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuevD4NAFhuw/SYmj75Za01Fkwv7lZSM89M1ClIwILMcY2z0DIDoTpd8JMH21bj6KUV5cVGPYsfGYACkIA1r4wR4YrcjfDrgNNiCZ3RLPYxvBvecupOtKYozaXHaW6yyUSWixOD+0OI2kQpSmcUrYPDul22XbsNFJn9ZWlUd3PwKPM/sXit/LbgmPBUz6f2jWkMYn7uQDgXdMA/4BZiEzZjjfOAoY4GlBErnGiX5qjwwdhfxECcepZZ6yn3I3oB7Q0oVdwoG6w7rSLVI0QIIyH0zmCSVBR7maV63sDf3GYOe7MjJcfYAmwaCCKbdTKU7k+OOvYFUwVlzOKmudRMkntQIDAQAB",
 
   // Her wish can also be sent through her own messenger. Fill in at least one so the button opens
   // your chat directly; if both are empty she picks the chat herself.

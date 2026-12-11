@@ -5,3 +5,4 @@ tools/voices/
 voice/.tmp/
 tools/.venv/
 tools/kokoro/
+tools/.wish-private.pem
