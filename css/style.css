@@ -484,3 +484,4 @@ body {
 .wish-box .later { opacity: 0.8; }
 .wish-box textarea.nudge { animation: nudge-x 0.35s; }
 @keyframes nudge-x { 25% { translate: -0.4em 0; } 75% { translate: 0.4em 0; } }
+.send-row.quiet { opacity: 0.85; }

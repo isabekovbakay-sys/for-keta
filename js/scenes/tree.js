@@ -3,6 +3,7 @@ import { W, lerp, rand, pick, ease, wait, clamp, dist } from '../core.js';
 import * as art from '../art.js';
 import { drawBigTree, ORNAMENT_SPOTS, ORNAMENT_COLORS, treePoint } from '../treeart.js';
 import { drawBunny, drawOwl, drawSnowman, drawBlizzard, drawLantern } from '../chars.js';
+import { deliverWish } from '../inbox.js';
 
 // The second bear: the one who walks home by the light of the tree
 const HIM = { fur: '#8f5c36', furDark: '#6b4226', furLight: '#ecd0a8', scarf: '#3f7fe0', scarfDeep: '#2a5cb0', hat: '#3f7fe0' };
@@ -232,7 +233,7 @@ export default function create(game, done, opts = {}) {
 
     // her wish, carried east in the lantern
     const wish = await ui.wishInput({ ...T.wish, value: state.wish || '' });
-    if (wish) { state.wish = wish; game.save(); }
+    if (wish) { state.wish = wish; game.save(); deliverWish(game, wish); }
     audio.sfx('whoosh');
     lantern = { k: 0 };
     await waitInput();           // the wish lantern has flown away
@@ -281,13 +282,16 @@ export default function create(game, done, opts = {}) {
     showEnd();
   }
 
-  function showSend() {
+  async function showSend() {
+    // by now the wish has usually been delivered; this also retries if she was offline
+    const delivered = await Promise.race([deliverWish(game, state.wish), wait(2500).then(() => false)]);
     return ui.sendWish({
       T: T.send,
       wish: state.wish || '',
       telegram: cfg.telegram,
       whatsapp: cfg.whatsapp,
-      onChange: (t) => { state.wish = t; game.save(); },
+      delivered,
+      onChange: (t) => { state.wish = t; game.save(); deliverWish(game, t); },
       onSent: () => { state.wishSent = true; game.save(); },
     });
   }

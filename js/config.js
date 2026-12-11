@@ -56,7 +56,11 @@ Call me this very minute. I am awake.
 
 Happy New Year, Keta!`,
 
-  // Her wish is sent to you through her own messenger. Fill in at least one so the button opens
+  // Automatic delivery of her wish to your Telegram: the address of your relay (see README,
+  // "Автоматическая доставка желания"). Empty = no automatic delivery, only the buttons below.
+  wishInbox: "",
+
+  // Her wish can also be sent through her own messenger. Fill in at least one so the button opens
   // your chat directly; if both are empty she picks the chat herself.
   telegram: "",   // your Telegram username without @
   whatsapp: "",   // your WhatsApp number with country code, digits only

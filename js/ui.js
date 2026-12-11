@@ -265,19 +265,19 @@ export function wishInput(o) {
 }
 
 // ---------- send the wish to him for real ----------
-// o: { T (strings), wish, telegram, whatsapp, onChange(text), onSent() }
-// Uses her own messenger: nothing is sent anywhere by the page itself.
+// o: { T (strings), wish, telegram, whatsapp, delivered, onChange(text), onSent() }
+// The buttons use her own messenger. o.delivered = the wish has already been delivered automatically.
 export function sendWish(o) {
   return new Promise((resolve) => {
     const T = o.T;
     const v = el('div', 'veil');
     v.innerHTML = `
-      <h2>${esc(T.title)}</h2>
-      <p class="lead">${esc(T.lead)}</p>
+      <h2>${esc(o.delivered ? T.delivered : T.title)}</h2>
+      <p class="lead">${esc(o.delivered ? T.deliveredLead : T.lead)}</p>
       <div class="wish-box">
         <textarea maxlength="300" placeholder="${esc(T.placeholder)}"></textarea>
-        <div class="send-row"></div>
-        <button class="btn ghost small later">${esc(T.later)}</button>
+        <div class="send-row${o.delivered ? ' quiet' : ''}"></div>
+        <button class="btn ${o.delivered ? '' : 'ghost small '}later">${esc(o.delivered ? T.done : T.later)}</button>
       </div>`;
     const ta = v.querySelector('textarea');
     const row = v.querySelector('.send-row');
@@ -295,7 +295,7 @@ export function sendWish(o) {
     };
     const sent = () => { audio.sfx('star'); if (o.onSent) o.onSent(); };
     const link = (label, href, primary) => {
-      const a = el('a', primary ? 'btn' : 'btn ghost small');
+      const a = el('a', primary && !o.delivered ? 'btn' : 'btn ghost small');
       a.textContent = label;
       a.target = '_blank';
       a.rel = 'noopener';
@@ -308,7 +308,7 @@ export function sendWish(o) {
     if (tg) link(T.telegram, () => `https://t.me/${tg}?text=${enc()}`, true);
     if (wa) link(T.whatsapp, () => `https://wa.me/${wa}?text=${enc()}`, !tg);
     if (navigator.share) {
-      const b = el('button', direct ? 'btn ghost small' : 'btn');
+      const b = el('button', direct || o.delivered ? 'btn ghost small' : 'btn');
       b.textContent = T.share;
       b.addEventListener('click', async () => {
         if (!guard()) return;

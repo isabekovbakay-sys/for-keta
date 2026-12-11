@@ -3,6 +3,7 @@ import { Game, wait } from './core.js';
 import * as ui from './ui.js';
 import * as audio from './audio.js';
 import { getStrings, getScript, getChoices } from './strings.js';
+import { deliverWish } from './inbox.js';
 
 const CFG = window.CONFIG || {};
 const params = new URLSearchParams(location.search);
@@ -42,6 +43,9 @@ game.state = state;
 game.save = save;
 game.debug = { fast: params.has('fast'), midnight: params.has('midnight') };
 window.__game = game; // for debugging and automated checks
+
+// if her wish could not be delivered last time (no connection), try again now
+if (state.wish) deliverWish(game, state.wish);
 
 ui.initTopbar({ sound: T.sound });
 game.start();
